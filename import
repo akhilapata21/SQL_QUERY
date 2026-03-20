@@ -1,0 +1,97 @@
+import mysql.connector
+
+
+conn = mysql.connector.connect(
+    user="root",
+    password="Akhil@176",
+    host="localhost",
+    port=3306   
+
+)
+if conn.is_connected():
+    print("connected")
+
+# Create cursor
+cursor = conn.cursor()
+
+
+cursor.execute("USE gietu")
+cursor.execute("SELECT * FROM giet3")
+rows = cursor.fetchall()
+for row in rows:
+    print(row)
+#Display only the name column
+cursor.execute("select name from giet3;")
+for x in cursor:
+    print(x)
+#Display name and address of all employees
+cursor.execute("select roll_no,address from giet3")
+for x in cursor:
+    print(x)
+#Display all employees whose name is 'aman'.
+cursor.execute("select * from giet3 where name='aman'")
+for x in cursor:
+    print(x)
+#Show employees who live in 'delhi'.
+cursor.execute("select * from giet3 where address='delhi'")
+for x in cursor:
+    print(x)
+#Display all employees whose gender is 'M'.
+cursor.execute("select * from giet3 where gender='M'")
+for x in cursor:
+    print(x)
+#Show employees whose designation is 'doctor'
+cursor.execute("select * from giet3 where designation='doctor'")
+for x in cursor:
+    print(x)
+#Show employees whose name starts with 'a'
+cursor.execute("select * from giet3 where name like 'a%'")
+for x in cursor:
+    print(x)
+#Display employees whose name ends with 'h'
+cursor.execute("select * from giet3  where name like '%h'")
+for x in cursor:
+    print(x)
+#. Show employees whose address contains 'pur'
+cursor.execute("select * from giet3 where name like '%pur%'")
+for x in cursor:
+    print(x)
+#Display all employees sorted by name in ascending order.
+cursor.execute("select * from giet3 order by name asc")
+for x in cursor:
+    print(x)
+#Show all employees sorted by salary in descending order.
+cursor.execute("select * from giet3 order by salary desc")
+for x in cursor:
+    print(x)
+#Count total number of employees in the table.
+cursor.execute("select count(name) from giet3")
+for x in cursor:
+    print(x)
+#. Count number of employees whose gender is 'M'.
+cursor.execute("select count(name) from giet3 where gender='M'")
+for x in cursor:
+    print(x)
+#Display employees who are female OR live in 'raipur'. 
+cursor.execute("select * from giet3 where gender='F' or address='raipur'")
+for x in cursor:
+    print(x)
+#Show employees who are male AND have salary > 20000. 
+cursor.execute("select * from giet3 where gender='M' and salary > 20000")
+for x in cursor:
+    print(x)
+#Display employees with salary less than 30000. 
+cursor.execute("select * from giet3 where salary < 30000")
+for x in cursor:
+    print(x)
+#Show employees with salary greater than 20000
+cursor.execute("select * from giet3 where salary > 20000")
+for x in cursor:    
+    print(x)
+#Display employees having salary 15000
+cursor.execute("select * from giet3 where salary = 15000")
+for x in cursor:
+    print(x)
+cursor.close()
+conn.close()
+
